@@ -16,6 +16,21 @@ I'm looking for full-time roles as a **junior software developer, application or
 
 Complete, tested applications, each with an architecture doc and a development log.
 
+### AccessGate: access requests and reviews
+
+Who has access to what, who approved it, and is it still needed? An access request and review system of the kind banks, insurers and universities need for audits.
+
+- Two-step approval (manager, then system owner); nobody can approve their own request
+- Segregation-of-duties rules block conflicting access, such as creating and approving payments, including against pending requests
+- Temporary access removed automatically by a nightly job
+- Access reviews where managers keep or remove each person's access
+- Append-only audit trail enforced by the database; CSV reports for auditors
+- 40 automated tests against PostgreSQL in GitHub Actions, a Docker image build and an automated UI walkthrough
+
+`Java 21` `Spring Boot 3` `Spring Security` `PostgreSQL` `Flyway` `JUnit 5` `Docker` · **[Source](https://github.com/bharathgopalswamy/accessgate)** · **[Architecture](https://github.com/bharathgopalswamy/accessgate/blob/main/docs/ARCHITECTURE.md)**
+
+<a href="https://github.com/bharathgopalswamy/accessgate"><img src="https://raw.githubusercontent.com/bharathgopalswamy/accessgate/main/docs/screenshots/04-approvals.png" alt="AccessGate approvals queue with access requests waiting for a manager" width="720" /></a>
+
 ### DataSteward: CRM data-quality workbench
 
 Validates, cleans and de-duplicates contact and applicant exports in the browser. Built around the record-accuracy work I do in admissions, using fictional demo data only.
@@ -23,8 +38,8 @@ Validates, cleans and de-duplicates contact and applicant exports in the browser
 - 16 validation rules for Canadian contact data (postal codes, phone numbers, ambiguous dates), with a quality score per record and for the dataset
 - Safe one-click fixes; anything else waits for a person and can be edited inline
 - Fuzzy duplicate detection with explainable scores (Jaro–Winkler, nicknames, Soundex blocking) and a merge editor
-- Editable rule profiles (JSON import/export), undo, and an append-only audit trail of every change
-- 113 automated tests, about 98% coverage of the core logic, GitHub Actions CI. No backend: data never leaves the browser
+- Bulk merge of likely duplicates with a review step, editable rule profiles (JSON import/export), undo, and an append-only audit trail
+- 127 automated tests, about 98% coverage of the core logic, GitHub Actions CI. No backend: data never leaves the browser
 
 `React` `TypeScript` `Vite` `Vitest` · **[Source](https://github.com/bharathgopalswamy/datasteward)** · **[Architecture](https://github.com/bharathgopalswamy/datasteward/blob/main/docs/ARCHITECTURE.md)**
 
@@ -95,13 +110,13 @@ Master of Applied Computer Science, St. Francis Xavier University (2026) · Bach
 
 | Area | Tools |
 |---|---|
-| Application development | React, TypeScript, JavaScript, Node.js, Express, REST APIs, Zod |
-| Data and reporting | SQL, MySQL, SQLite, MongoDB, Python, Excel, Power BI, data validation and cleaning |
+| Application development | Java, Spring Boot, React, TypeScript, JavaScript, Node.js, Express, REST APIs, Zod |
+| Data and reporting | SQL, PostgreSQL, MySQL, SQLite, MongoDB, Python, Excel, Power BI, data validation and cleaning |
 | Quality and support | Vitest, Jest, React Testing Library, Supertest, Postman, regression testing, ITIL fundamentals |
 | Delivery and business tools | Git, GitHub Actions, Docker, Vercel, Render, TargetX CRM, Microsoft Teams, SharePoint |
 
 ## Now building
 
-- **DataSteward v0.2:** undo and rule profiles are done; bulk merge of likely duplicates with a review step is in review
+- **AccessGate v0.2:** connectors that apply approved access to a directory, and an admin screen for systems and rules
+- **DataSteward:** processing files over 10,000 rows in the background, and a browser smoke test in CI
 - **Service Desk v0.3:** SLA clock that pauses while a ticket is On Hold, logins with requester, agent and lead roles, business-hours SLA
-- **Planned:** an admissions application workflow system in Java (Spring Boot, PostgreSQL), fictional data only

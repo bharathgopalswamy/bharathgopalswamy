@@ -27,7 +27,7 @@
     <text class="val" x="300" y="278">Academic Services Assistant (Admissions), St. Francis Xavier University</text>
     <line x1="88" y1="300" x2="1512" y2="300" stroke="#D9DEE3"/>
     <text class="lbl" x="88" y="338">Stack</text>
-    <text class="val" x="300" y="338">React, TypeScript, Node.js, Express, SQL, Power BI</text>
+    <text class="val" x="300" y="338">Java, Spring Boot, React, TypeScript, Node.js, SQL, Power BI</text>
     <line x1="88" y1="360" x2="1512" y2="360" stroke="#D9DEE3"/>
     <text class="lbl" x="88" y="398">Based in</text>
     <text class="val" x="300" y="398">Antigonish, Nova Scotia. Open to Atlantic Canada, remote and relocation</text>
