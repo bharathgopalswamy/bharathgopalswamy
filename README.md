@@ -1,160 +1,107 @@
-<p align="center">
-  <img src="./assets/banner.svg" alt="Bharath Gopalsamy — Business Systems Developer and Application Support. I build and support the internal systems organizations run on: service desks, intake workflows, records and reporting." width="100%" />
-</p>
+<img src="./assets/banner.svg" alt="Bharath Gopalsamy: business systems developer and application support. Currently Academic Services Assistant (Admissions) at St. Francis Xavier University. React, TypeScript, Node.js, Express, SQL, Power BI. Antigonish, Nova Scotia. Open to full-time roles in Canada." width="100%" />
 
-<p align="center">
-  <a href="https://service-desk-ticketing-system.onrender.com"><img src="https://img.shields.io/badge/Live_demo-Service_Desk-22D3EE?style=for-the-badge&logo=render&logoColor=white" alt="Service Desk live demo" /></a>
-  <a href="https://bharathgopalsamy.vercel.app"><img src="https://img.shields.io/badge/Portfolio-0EA5E9?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" /></a>
-  <a href="https://linkedin.com/in/bharathgopalsamy"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="mailto:bharathgopalswamy09@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
-</p>
+**[Portfolio](https://bharathgopalsamy.vercel.app)** · **[Resume (PDF)](https://bharathgopalsamy.vercel.app/Bharath_Gopalsamy_Resume.pdf)** · **[LinkedIn](https://linkedin.com/in/bharathgopalsamy)** · **[Email](mailto:bharathgopalswamy09@gmail.com)** · **[Service Desk live demo](https://service-desk-ticketing-system.onrender.com)**
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Nova_Scotia-Canada-0F766E?style=flat-square" alt="Nova Scotia, Canada" />
-  <img src="https://img.shields.io/badge/MACS-St_Francis_Xavier_University-1E3A8A?style=flat-square" alt="Master of Applied Computer Science, StFX" />
-  <img src="https://img.shields.io/badge/Open_to-full--time_roles_across_Canada-15803D?style=flat-square" alt="Open to full-time roles across Canada" />
-</p>
+Most of what keeps an organization running isn't its public website. It's the service desk that triages a broken laptop, the form that turns a maintenance report into a work order, the records system an admissions team lives in, and the report a manager reads on Monday. That's where my experience sits:
+
+- **Building** those systems: React and TypeScript interfaces, Node.js/Express APIs, SQL data models, validation and automated tests.
+- **Supporting** them: reproducing reported issues, tracing API and state problems, regression checks, documenting fixes.
+- **Working inside** them: at StFX Admissions I process applications and keep applicant records accurate in TargetX, a Salesforce-based CRM.
+
+I'm looking for full-time roles as a **junior software developer, application or IT support analyst, or business systems analyst**, in Atlantic Canada, remote within Canada, or elsewhere in Canada for the right role.
 
 ---
 
-### The problem space I work in
+## Projects
 
-Most of what keeps an organization running isn't its public website. It's the **internal systems** behind it: the service desk that triages a broken laptop, the form that turns a maintenance report into a work order, the records system an admissions team lives in, and the reports a manager reads on Monday.
+Complete, tested applications, each with an architecture doc and a development log.
 
-That's where my experience sits:
+### DataSteward: CRM data-quality workbench
 
-- **Building** those systems: React interfaces, Node.js/Express APIs, SQL data models, validation and tests.
-- **Supporting** them: investigating defects, tracing API and state issues, regression checks, documenting fixes.
-- **Using** them: I currently process applications and keep records accurate in a Salesforce-based CRM (TargetX) at StFX Admissions.
+Validates, cleans and de-duplicates contact and applicant exports in the browser. Built around the record-accuracy work I do in admissions, using fictional demo data only.
 
-I'm looking for full-time roles as a **junior software developer, application / IT support analyst, or business systems analyst**.
+- 16 validation rules for Canadian contact data (postal codes, phone numbers, ambiguous dates), with a quality score per record and for the dataset
+- Safe one-click fixes; anything else waits for a person and can be edited inline
+- Fuzzy duplicate detection with explainable scores (Jaro–Winkler, nicknames, Soundex blocking) and a merge editor
+- Editable rule profiles (JSON import/export), undo, and an append-only audit trail of every change
+- 113 automated tests, about 98% coverage of the core logic, GitHub Actions CI. No backend: data never leaves the browser
 
----
+`React` `TypeScript` `Vite` `Vitest` · **[Source](https://github.com/bharathgopalswamy/datasteward)** · **[Architecture](https://github.com/bharathgopalswamy/datasteward/blob/main/docs/ARCHITECTURE.md)**
 
-### Systems map
+<a href="https://github.com/bharathgopalswamy/datasteward"><img src="https://raw.githubusercontent.com/bharathgopalswamy/datasteward/main/docs/screenshots/02-overview.png" alt="DataSteward overview: dataset quality score and issue counts by rule" width="720" /></a>
 
-My flagship projects are designed as parts of one operations platform. Each one is a complete, tested application on its own.
+### Service Desk Ticketing System
 
-```mermaid
-flowchart LR
-    I["🛠️ Intake<br/><b>MaintainIQ</b><br/>free text → validated work request"]
-    S["🎫 Service Desk<br/><b>Ticketing System</b><br/>priority · SLA · workflow · audit"]
-    R["🗂️ Records<br/><b>Admissions Workflow</b><br/>Java · Spring Boot · PostgreSQL"]
-    A["📊 Reporting<br/><b>IT Operations Analytics</b><br/>SQL · Power BI"]
-    I -->|work requests| S
-    S -->|ticket + SLA data| A
-    R -.->|application funnel| A
-    I -.->|structured exports| A
-    classDef live fill:#0F172A,stroke:#22D3EE,color:#E2E8F0;
-    classDef planned fill:#0F172A,stroke:#64748B,color:#94A3B8,stroke-dasharray:4 4;
-    class I,S live;
-    class R,A planned;
-```
+An IT service desk modelled on how internal support teams handle incidents.
 
-<sub>Solid = built and on GitHub · dashed = on the roadmap</sub>
+- Priority from impact × urgency (P1–P4), following the ITIL matrix approach
+- Response and resolution SLA deadlines with breach detection
+- Ticket workflow enforced on the server; every change kept in an audit trail
+- SQL reporting: SLA compliance, breaches, average resolution time, volumes
+- 39 automated tests, GitHub Actions CI, Docker image deployed on Render
 
----
+`React` `Node.js` `Express` `SQLite` `Zod` `Docker` · **[Live demo](https://service-desk-ticketing-system.onrender.com)** · **[Source](https://github.com/bharathgopalswamy/service-desk-ticketing-system)** · **[Architecture](https://github.com/bharathgopalswamy/service-desk-ticketing-system/blob/main/docs/ARCHITECTURE.md)**
 
-### Flagship projects
+<a href="https://service-desk-ticketing-system.onrender.com"><img src="https://raw.githubusercontent.com/bharathgopalswamy/service-desk-ticketing-system/main/docs/screenshots/ticket-detail.png" alt="Ticket detail with priority, a breached SLA, workflow actions and the audit trail" width="720" /></a>
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h4>🎫 Service Desk Ticketing System</h4>
-      <a href="https://github.com/bharathgopalswamy/service-desk-ticketing-system"><img src="https://raw.githubusercontent.com/bharathgopalswamy/service-desk-ticketing-system/main/docs/screenshots/queue.png" alt="Service desk ticket queue with priority and live SLA countdown" width="100%" /></a>
-      <p>IT service desk modelled on how internal support teams handle incidents.</p>
-      <ul>
-        <li>ITIL-style <b>impact × urgency → P1–P4</b> priority</li>
-        <li>Response and resolution <b>SLA deadlines</b> with breach detection</li>
-        <li>Server-enforced ticket <b>workflow</b> and full <b>audit trail</b></li>
-        <li>SQL <b>reporting</b>: SLA compliance, breaches, resolution time</li>
-        <li>39 automated tests · CI · Docker</li>
-      </ul>
-      <p><code>React</code> <code>Node.js</code> <code>Express</code> <code>SQLite</code> <code>Zod</code> <code>Vitest</code> <code>Docker</code></p>
-      <p><a href="https://service-desk-ticketing-system.onrender.com"><b>Live demo</b></a> · <a href="https://github.com/bharathgopalswamy/service-desk-ticketing-system"><b>Source</b></a> · <a href="https://github.com/bharathgopalswamy/service-desk-ticketing-system/blob/main/docs/ARCHITECTURE.md"><b>Architecture</b></a></p>
-    </td>
-    <td width="50%" valign="top">
-      <h4>🛠️ MaintainIQ Intake</h4>
-      <p>Turns plain-language maintenance reports into structured CMMS work requests. A person reviews every field before anything is submitted.</p>
-      <ul>
-        <li>Gemini extraction validated against a <b>Zod schema</b>; unknown fields stay blank and are flagged, never invented</li>
-        <li>Deterministic <b>safety rules</b> (gas, fire, electrical) escalate priority independently of the AI</li>
-        <li>Safe error handling: internal details are logged, not shown to users</li>
-        <li>Automated tests · CI · Docker</li>
-      </ul>
-      <p><code>React</code> <code>Express</code> <code>Gemini API</code> <code>Zod</code> <code>Vitest</code> <code>Docker</code></p>
-      <p><a href="https://github.com/bharathgopalswamy/maintainiq-intake"><b>Source</b></a></p>
-    </td>
-  </tr>
-</table>
+### MaintainIQ Intake
 
-<details>
-  <summary><b>More projects</b> (data, full-stack, analytics)</summary>
-  <br/>
+Turns plain-language maintenance reports into structured work requests. A person reviews every field before anything is submitted.
 
-| Project | What it shows | Stack | Links |
+- Gemini API suggestions validated against a Zod schema; unknown fields stay blank and are flagged, never invented
+- Deterministic safety rules (gas, fire, electrical) escalate priority independently of the AI
+- Review audit: each field's AI suggestion next to the final value, marked Accepted or Changed
+- JSON/CSV export with formula-injection protection; per-client rate limiting and request-ID logging
+- 121 automated tests, GitHub Actions CI, two-stage Docker image
+
+`React` `Express` `Gemini API` `Zod` `Vitest` `Docker` · **[Source](https://github.com/bharathgopalswamy/maintainiq-intake)** · **[Architecture](https://github.com/bharathgopalswamy/maintainiq-intake/blob/main/docs/ARCHITECTURE.md)**
+
+<a href="https://github.com/bharathgopalswamy/maintainiq-intake"><img src="https://raw.githubusercontent.com/bharathgopalswamy/maintainiq-intake/main/docs/screenshots/03-verified-export.png" alt="Verified work request with the review audit and JSON/CSV export" width="720" /></a>
+
+### More projects
+
+| Project | What it does | Built with | Links |
 |---|---|---|---|
-| **Job Market Reality Check** | Analysis of 2,253 data-analyst postings: skill demand with SQL (joins, CTEs, window functions) | Python · SQL · MySQL · Power BI | [Source](https://github.com/bharathgopalswamy/job-market-reality-check) |
-| **Spotify Music Intelligence** | API → ETL → normalized MySQL → Power BI pipeline (10 albums, 124 tracks) | Python · Spotipy · MySQL · Power BI | [Demo](https://spotify-music-intelligence-platform.vercel.app) · [Source](https://github.com/bharathgopalswamy/Spotify-Music-Intelligence-Platform) |
-| **DermaCure** | Role-based patient / doctor / admin workflows with JWT auth (portfolio prototype, not clinically validated) | React · Node.js · MongoDB · Docker | [Demo](https://derma-ai-psi.vercel.app) · [Source](https://github.com/bharathgopalswamy/DermaAI) |
-| **HabitIQ** | TypeScript full-stack app with analytics dashboards and optional AI planning | React · TypeScript · Node.js · MongoDB | [Demo](https://habitiq-blond.vercel.app) · [Source](https://github.com/bharathgopalswamy/smart-ai-habit-tracker) |
-
-</details>
+| **Canadian Job Market Reality Check** | Analysis of 2,253 data-analyst job postings to see which skills employers ask for | Python, SQL, MySQL, Power BI | [Source](https://github.com/bharathgopalswamy/job-market-reality-check) |
+| **Spotify Music Intelligence** | API to ETL to normalized MySQL to Power BI pipeline covering 10 albums and 124 tracks | Python, Spotipy, MySQL, Power BI | [Demo](https://spotify-music-intelligence-platform.vercel.app) · [Source](https://github.com/bharathgopalswamy/Spotify-Music-Intelligence-Platform) |
+| **DermaCure** | Full-stack prototype with patient, doctor and admin roles and JWT authentication. Not clinically validated | React, Node.js, MongoDB, Docker | [Demo](https://derma-ai-psi.vercel.app) · [Source](https://github.com/bharathgopalswamy/DermaAI) |
+| **HabitIQ** | TypeScript full-stack habit tracker with analytics dashboards | React, TypeScript, Node.js, MongoDB | [Demo](https://habitiq-blond.vercel.app) · [Source](https://github.com/bharathgopalswamy/smart-ai-habit-tracker) |
 
 ---
 
-### Experience
+## Experience
 
-| Role | Where | What I do / did |
+| Dates | Role | Organization |
 |---|---|---|
-| **Admissions Assistant** | St. Francis Xavier University | Process applications and maintain applicant records in TargetX CRM; Excel reporting and data-quality checks |
-| **Website Coordinator & Technical Support** | StFX | Improved a page's PageSpeed score from 32 to 93; fixed broken links and layout defects with DevTools; desktop/mobile QA |
-| **Software Developer** | FirstLanguage Technologies | React + TypeScript features on REST APIs; defect investigation; functional and regression testing |
-| **Frontend Developer Intern** | FirstLanguage Technologies | Reusable dashboard components with Context and custom hooks; API/state defect tracing |
-| **ReactJS Developer Intern** | Banao Technologies | Wireframes → responsive forms, tables and dashboards; REST API integration |
+| Nov 2026 – present | **Academic Services Assistant (Admissions)**: applicant records in TargetX CRM, admissions reports, record validation and reconciliation | St. Francis Xavier University |
+| Aug 2025 – May 2026 | **Website Coordinator & Technical Support**: raised a page's PageSpeed score from 32 to 93; fixed broken links and layout defects | StFX Students' Union |
+| Jan 2025 – Jul 2026 | **Software Developer**: React and TypeScript features on REST APIs; defect investigation; regression testing | FirstLanguage Technologies |
+| Jan 2024 – Jul 2024 | **Front-End Developer Intern**: reusable dashboard components; API and state defect tracing | FirstLanguage Technologies |
+| May 2023 – Nov 2023 | **React Developer Intern**: responsive forms, tables and dashboards; REST API integration | Banao Technologies |
+
+Master of Applied Computer Science, St. Francis Xavier University (2026) · Bachelor of Engineering, Computer Science, Anna University (2024)
 
 ---
 
-### How I build
+## How I work
 
-- **Tests first-class:** business rules (priority, SLA, workflow) are unit-tested; APIs are tested end to end with Supertest; UIs with React Testing Library.
-- **CI on every change:** lint → tests → build → Docker build and smoke test, via GitHub Actions.
-- **Decisions written down:** each flagship has an `ARCHITECTURE.md` (diagrams, data model, trade-offs) and a `DEVLOG.md`.
-- **Validate on the server, guide in the UI:** the client only offers valid actions; the API still enforces them.
-- **Open about tooling:** I use AI pair-programming (Claude Code) on portfolio projects. I define the requirements, review every pull request, and can explain every design decision.
+- **Business rules are tested.** Priority, SLA, validation and workflow logic have unit tests; APIs are tested end to end; UIs with React Testing Library.
+- **CI on every change.** Lint, type-check, tests and build on every push and pull request.
+- **Decisions are written down.** Each main project has an `ARCHITECTURE.md` and a `DEVLOG.md`.
+- **Validate on the server, guide in the UI.** The interface only offers valid actions; the API still enforces them.
+- **Open about tooling.** I use AI pair-programming on portfolio projects. I set the requirements, review every pull request and can explain each design decision.
 
----
-
-### Toolbox
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=react,ts,js,nodejs,express,python,mysql,sqlite,mongodb,docker,githubactions,git,postman,vite,tailwind&perline=15" alt="React, TypeScript, JavaScript, Node.js, Express, Python, MySQL, SQLite, MongoDB, Docker, GitHub Actions, Git, Postman, Vite, Tailwind" />
-</p>
+## Skills
 
 | Area | Tools |
 |---|---|
 | Application development | React, TypeScript, JavaScript, Node.js, Express, REST APIs, Zod |
-| Data and reporting | SQL, MySQL, SQLite, MongoDB, Python, Excel, Power BI |
-| Quality | Vitest, Jest, React Testing Library, Supertest, Postman, regression testing |
-| Delivery | Git, GitHub Actions, Docker, Vercel, Render |
-| Business systems | TargetX CRM (Salesforce-based), ITIL fundamentals, Microsoft Teams, SharePoint |
+| Data and reporting | SQL, MySQL, SQLite, MongoDB, Python, Excel, Power BI, data validation and cleaning |
+| Quality and support | Vitest, Jest, React Testing Library, Supertest, Postman, regression testing, ITIL fundamentals |
+| Delivery and business tools | Git, GitHub Actions, Docker, Vercel, Render, TargetX CRM, Microsoft Teams, SharePoint |
 
----
+## Now building
 
-### Now building
-
-- [ ] **Service Desk v0.3:** SLA clock pauses while On Hold · logins with requester / agent / lead roles · business-hours SLA
-- [ ] **Admissions Application Workflow System:** Java 21, Spring Boot, PostgreSQL, JUnit; fictional data only
-- [ ] **IT Operations Analytics:** a SQL star schema and Power BI report over the Service Desk and MaintainIQ data
-
----
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bharathgopalswamy/bharathgopalswamy/output/github-contribution-grid-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/bharathgopalswamy/bharathgopalswamy/output/github-contribution-grid-snake.svg" />
-  <img alt="Contribution graph animation" src="https://raw.githubusercontent.com/bharathgopalswamy/bharathgopalswamy/output/github-contribution-grid-snake.svg" />
-</picture>
-
-<p align="center">
-  <sub>Based in Nova Scotia · open to Atlantic Canada, remote within Canada, and relocation for the right role</sub>
-</p>
+- **DataSteward v0.2:** undo and rule profiles are done; bulk merge of likely duplicates with a review step is in review
+- **Service Desk v0.3:** SLA clock that pauses while a ticket is On Hold, logins with requester, agent and lead roles, business-hours SLA
+- **Planned:** an admissions application workflow system in Java (Spring Boot, PostgreSQL), fictional data only
